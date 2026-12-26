@@ -21,6 +21,7 @@ detection:
             - '\excel.exe'
             - '\powerpnt.exe'
             - '\outlook.exe'
+            - '\onenote.exe'
     selection_child:
         Image|endswith:
             - '\cmd.exe'
