@@ -1,0 +1,5 @@
+pysigma==2.5.0
+pysigma-backend-sqlite==2.4.0
+pysigma-backend-splunk==3.3.0
+sigma-cli==4.2.0
+pytest

@@ -1,0 +1,11 @@
+``` One address that fails a lot, or against many accounts (T1110, T1110.003) ```
+index=wineventlog EventCode=4625
+| bin _time span=10m
+| stats count dc(TargetUserName) as accounts by _time, IpAddress
+| where count > 20 OR accounts > 5
+
+``` Many failures and then a success: did the guess work? ```
+index=wineventlog EventCode IN (4624, 4625)
+| stats count(eval(EventCode=4625)) as failed
+        count(eval(EventCode=4624)) as success by IpAddress, TargetUserName
+| where failed > 10 AND success > 0

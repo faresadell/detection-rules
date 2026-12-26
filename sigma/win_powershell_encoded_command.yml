@@ -1,0 +1,30 @@
+title: PowerShell Started With an Encoded Command
+id: 5b0a4f0e-6a0c-4d0e-9a55-3f0f4c1f7a21
+status: experimental
+description: Detects PowerShell started with a Base64 encoded command, a common way to hide a script.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: Fares Adel
+date: 2026-12-26
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.t1027.010
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_flag:
+        CommandLine|contains:
+            - ' -e '
+            - ' -ec '
+            - ' -enc '
+            - ' -EncodedCommand '
+    condition: all of selection_*
+falsepositives:
+    - Management tools and installers that encode their scripts
+level: medium

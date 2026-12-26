@@ -1,0 +1,31 @@
+title: Web Server Starts a Shell on Linux
+id: 7895eed9-cf44-450b-b982-8a0e1852d970
+status: experimental
+description: Detects Apache, Nginx or PHP starting a shell, which can mean a web shell or command injection.
+references:
+    - https://attack.mitre.org/techniques/T1505/003/
+author: Fares Adel
+date: 2026-12-26
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/apache2'
+            - '/httpd'
+            - '/nginx'
+            - '/php'
+            - '/php-fpm'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+    condition: all of selection_*
+falsepositives:
+    - Web apps that call shell commands on purpose, such as image or PDF converters
+level: medium

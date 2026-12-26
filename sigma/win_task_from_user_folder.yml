@@ -1,0 +1,28 @@
+title: Scheduled Task Created From a User Folder
+id: 13536c5a-882e-4f7f-9dfe-f69d02bd5d2f
+status: experimental
+description: Detects a scheduled task that runs a file from a folder any user can write to.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Fares Adel
+date: 2026-12-26
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains: '/create'
+    selection_folder:
+        CommandLine|contains:
+            - '\AppData\'
+            - '\Users\Public\'
+            - '\Windows\Temp\'
+            - '\ProgramData\'
+    condition: all of selection_*
+falsepositives:
+    - Updaters that install themselves in the user profile
+level: medium

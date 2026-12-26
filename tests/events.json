@@ -1,0 +1,30 @@
+{
+  "win_powershell_encoded_command": {
+    "hit": [{"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -nop -w hidden -enc SQBFAFgA"}, {"Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "CommandLine": "pwsh.exe -EncodedCommand SQBFAFgA"}],
+    "miss": [{"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -File C:\\scripts\\backup.ps1"}, {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -ExecutionPolicy RemoteSigned -File C:\\scripts\\backup.ps1"}]
+  },
+  "win_office_starts_shell": {
+    "hit": [{"ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "Image": "C:\\Windows\\System32\\cmd.exe"}],
+    "miss": [{"ParentImage": "C:\\Windows\\explorer.exe", "Image": "C:\\Windows\\System32\\cmd.exe"}, {"ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE", "Image": "C:\\Windows\\splwow64.exe"}]
+  },
+  "win_shadow_copies_deleted": {
+    "hit": [{"Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin.exe Delete Shadows /All /Quiet"}, {"Image": "C:\\Windows\\System32\\wbem\\WMIC.exe", "CommandLine": "wmic shadowcopy delete"}],
+    "miss": [{"Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin.exe list shadows"}]
+  },
+  "win_lsass_dump_comsvcs": {
+    "hit": [{"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 612 C:\\Temp\\a.dmp full"}, {"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe comsvcs.dll,#24 612 a.dmp full"}],
+    "miss": [{"Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe shell32.dll,Control_RunDLL timedate.cpl"}]
+  },
+  "win_task_from_user_folder": {
+    "hit": [{"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks /Create /TN Updater /TR C:\\Users\\Public\\u.exe /SC ONLOGON"}],
+    "miss": [{"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks /Create /TN Backup /TR \"C:\\Program Files\\Backup\\b.exe\" /SC DAILY"}, {"Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks /Query"}]
+  },
+  "win_security_log_cleared": {
+    "hit": [{"EventID": 1102, "Provider_Name": "Microsoft-Windows-Eventlog"}],
+    "miss": [{"EventID": 4624, "Provider_Name": "Microsoft-Windows-Security-Auditing"}]
+  },
+  "lin_web_server_starts_shell": {
+    "hit": [{"ParentImage": "/usr/sbin/apache2", "Image": "/usr/bin/dash"}],
+    "miss": [{"ParentImage": "/usr/sbin/sshd", "Image": "/usr/bin/bash"}, {"ParentImage": "/usr/sbin/apache2", "Image": "/usr/bin/convert"}]
+  }
+}

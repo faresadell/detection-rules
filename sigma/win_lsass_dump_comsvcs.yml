@@ -1,0 +1,28 @@
+title: LSASS Memory Dumped With comsvcs.dll
+id: 2c33393f-c584-4a40-b6c8-f3fc28ccd1bf
+status: experimental
+description: Detects rundll32 calling MiniDump in comsvcs.dll, a way to copy passwords from memory without extra tools.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: Fares Adel
+date: 2026-12-26
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\rundll32.exe'
+    selection_command:
+        CommandLine|contains: 'comsvcs'
+    selection_export:
+        CommandLine|contains:
+            - 'MiniDump'
+            - '#24'
+            - '#+24'
+    condition: all of selection_*
+falsepositives:
+    - None known in daily work
+level: high

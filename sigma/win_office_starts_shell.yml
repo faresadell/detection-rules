@@ -1,0 +1,35 @@
+title: Office Program Starts a Shell
+id: c1a24e4d-35f5-4a4a-b125-0dfb849b19ff
+status: experimental
+description: Detects Word, Excel, PowerPoint or Outlook starting a command shell or script host, which often follows a malicious document.
+references:
+    - https://attack.mitre.org/techniques/T1204/002/
+author: Fares Adel
+date: 2026-12-26
+tags:
+    - attack.initial-access
+    - attack.t1566.001
+    - attack.execution
+    - attack.t1204.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
+            - '\outlook.exe'
+    selection_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+    condition: all of selection_*
+falsepositives:
+    - Office add-ins and macros the company wrote itself
+level: high

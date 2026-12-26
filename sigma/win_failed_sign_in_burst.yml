@@ -1,0 +1,42 @@
+title: Failed Sign-in
+id: 0d5b6f5e-7f8c-4c57-9a0e-6a1f3f7a1c10
+name: failed_logon
+status: experimental
+description: One failed Windows sign-in. It feeds the burst rule below and is not an alert by itself.
+author: Fares Adel
+date: 2026-12-26
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+falsepositives:
+    - People mistyping a password
+level: informational
+---
+title: Many Failed Sign-ins From One Address
+id: 9b0f7c0a-2c0b-4a64-8d5b-0b7d2a5b7e42
+status: experimental
+description: Detects 20 or more failed sign-ins from one address in five minutes.
+references:
+    - https://attack.mitre.org/techniques/T1110/
+author: Fares Adel
+date: 2026-12-26
+tags:
+    - attack.credential-access
+    - attack.t1110
+correlation:
+    type: event_count
+    rules:
+        - failed_logon
+    group-by:
+        - IpAddress
+    timespan: 5m
+    condition:
+        gte: 20
+falsepositives:
+    - A service that still uses an old password
+    - Many people behind one address
+level: high

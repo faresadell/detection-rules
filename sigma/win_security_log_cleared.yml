@@ -1,0 +1,21 @@
+title: Security Event Log Cleared
+id: 840821e1-05d5-424b-a196-be4f0e540a02
+status: experimental
+description: Detects the Windows Security log being cleared, which removes evidence.
+references:
+    - https://attack.mitre.org/techniques/T1070/001/
+author: Fares Adel
+date: 2026-12-26
+tags:
+    - attack.t1070.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+        Provider_Name: Microsoft-Windows-Eventlog
+    condition: selection
+falsepositives:
+    - An administrator clearing a test machine
+level: high
